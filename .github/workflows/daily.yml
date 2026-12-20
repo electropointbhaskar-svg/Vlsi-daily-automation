@@ -1,0 +1,38 @@
+
+name: Daily VLSI Infographic
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Generate infographic
+        run: |
+          python generate.py
+
+      - name: Save infographic
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-vlsi-infographic
+          path: output/daily-vlsi.png
+          retention-days: 7
