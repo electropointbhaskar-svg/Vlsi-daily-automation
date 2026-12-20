@@ -1,4 +1,3 @@
-
 name: Daily VLSI Infographic
 
 on:
@@ -15,23 +14,21 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
 
       - name: Generate infographic
-        run: |
-          python generate.py
+        run: python generate.py
 
       - name: Save infographic
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: daily-vlsi-infographic
           path: output/daily-vlsi.png
