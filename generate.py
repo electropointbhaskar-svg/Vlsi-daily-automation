@@ -247,7 +247,7 @@ def main():
 
     # Footer
     d.line((65, 1270, 1015, 1270), fill="#304461", width=2)
-    d.text((70, 1290), "ELECTROPOINT BHASKAR",
+    d.text((70, 1290), "VLSI BHASKAR",
            font=font(22, True), fill=CYAN)
     d.text((720, 1293), "LEARN • DESIGN • VERIFY",
            font=font(17, True), fill=MUTED)
